@@ -1,0 +1,18 @@
+{
+  "id": "sony_bravia",
+  "name": "Sony Bravia Android TV",
+  "description": "Disables Sony Select, demo mode, and telemetry while keeping Bravia settings & HDMI intact.",
+  "matchBrands": ["sony"],
+  "matchDevices": [],
+  "matchModels": ["bravia"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.sony.dtv.demomode",
+    "com.sony.dtv.discovery",
+    "com.sony.dtv.sonyshelf",
+    "com.sony.dtv.promos",
+    "com.google.android.feedback"
+  ]
+}

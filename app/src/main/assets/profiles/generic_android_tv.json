@@ -1,0 +1,19 @@
+{
+  "id": "generic_android_tv",
+  "name": "Generic Android TV (Safe Mode)",
+  "description": "Works on any Android TV over ADB 5555 without root. Installs CleanTvHome v1.1, tunes animations, and protects Home switch with a 150 s watchdog.",
+  "matchBrands": [],
+  "matchDevices": [],
+  "matchModels": [],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.google.android.feedback",
+    "com.android.bips",
+    "com.android.printspooler",
+    "com.android.wallpaperbackup",
+    "com.android.cts.ctsshim",
+    "com.android.cts.priv.ctsshim"
+  ]
+}

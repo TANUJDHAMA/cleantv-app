@@ -1,0 +1,21 @@
+{
+  "id": "tcl_android_tv",
+  "name": "TCL Android TV / Google TV",
+  "description": "Safe debloat for TCL telemetry, store promos, and duplicate launchers (no root required).",
+  "matchBrands": ["tcl"],
+  "matchDevices": [],
+  "matchModels": ["tcl"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.tcl.tvweishi",
+    "com.tcl.useragreement",
+    "com.tcl.xian.StartandroidService",
+    "com.tcl.appmarket2",
+    "com.tcl.bi",
+    "com.tcl.partnercustomizer",
+    "com.android.feedback",
+    "com.google.android.feedback"
+  ]
+}

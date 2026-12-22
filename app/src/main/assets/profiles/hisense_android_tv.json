@@ -1,0 +1,17 @@
+{
+  "id": "hisense_android_tv",
+  "name": "Hisense Android TV / Google TV",
+  "description": "Conservative clean-up for Hisense retail/demo and analytics services.",
+  "matchBrands": ["hisense"],
+  "matchDevices": [],
+  "matchModels": ["hisense"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.hisense.retail",
+    "com.hisense.tv.analytics",
+    "com.hisense.tv.epg.promo",
+    "com.google.android.feedback"
+  ]
+}

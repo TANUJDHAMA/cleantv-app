@@ -1,0 +1,19 @@
+{
+  "id": "xiaomi_mi_tv",
+  "name": "Xiaomi Mi TV / PatchWall",
+  "description": "Disables PatchWall promos and analytics safely while preserving TV inputs and casting.",
+  "matchBrands": ["xiaomi", "redmi"],
+  "matchDevices": [],
+  "matchModels": ["mitv", "mibox"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.mitv.tvhome", "com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.mitv.tvhome.atv",
+    "com.xiaomi.mitv.advertise",
+    "com.xiaomi.mitv.tvpush.tvpushservice",
+    "com.xiaomi.statistic",
+    "com.xiaomi.mitv.upgrade",
+    "com.google.android.feedback"
+  ]
+}
