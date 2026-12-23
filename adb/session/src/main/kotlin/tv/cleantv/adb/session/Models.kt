@@ -15,6 +15,8 @@ data class TvDeviceInfo(
     val isUserDebug: Boolean,
     val currentHomeComponent: String,
     val installedPackages: Set<String>,
+    val detectedInputCount: Int = 0,
+    val hasStandardTvInput: Boolean = false,
 ) {
     val displayName: String
         get() = listOf(brand, model)
@@ -40,6 +42,7 @@ data class TvProfile(
     val homeSwitchWarning: String = "",
     val stockLaunchers: List<String> = emptyList(),
     val disablePackages: List<String> = emptyList(),
+    val launcherConfigJson: String = "",
 )
 
 /**

@@ -33,6 +33,7 @@ data class SetupOptions(
     val speedTunings: Boolean = true,
     val adGuardDns: Boolean = true,
     val switchDefaultHome: Boolean = true,
+    val pushConfigOverlay: Boolean = true,
     val rootEnableHiddenApi: Boolean = false,
 )
 
@@ -230,6 +231,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     afd.close()
                     session.grantLauncherPermissions()
                     log("Granted ACCESS_FINE_LOCATION & WRITE_SECURE_SETTINGS", 0.64f)
+                    if (opts.pushConfigOverlay && profile.launcherConfigJson.isNotBlank()) {
+                        log("Pushing brand config.json overlay (ambient glow, fallbacks)...", 0.66f)
+                        session.pushLauncherConfig(profile.launcherConfigJson)
+                    }
                 }
 
                 if (opts.disableBloat) {

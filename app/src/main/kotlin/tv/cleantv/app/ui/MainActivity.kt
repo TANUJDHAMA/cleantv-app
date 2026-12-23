@@ -285,7 +285,8 @@ private fun AnalyseScreen(state: MainUiState, vm: MainViewModel) {
                 Text(info.displayName, fontWeight = FontWeight.Bold, fontSize = 19.sp)
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Android ${info.androidVersion} (API ${info.sdkInt}) · ${info.abi} · ${info.totalRamMb} MB RAM",
+                    "Android ${info.androidVersion} (API ${info.sdkInt}) · ${info.abi} · ${info.totalRamMb} MB RAM" +
+                        if (info.hasStandardTvInput) " · ${info.detectedInputCount} TIF inputs" else " · OEM input panel",
                     color = CleanTvColors.TextSecondary,
                     fontSize = 13.sp,
                 )
@@ -306,6 +307,9 @@ private fun AnalyseScreen(state: MainUiState, vm: MainViewModel) {
 
         OptionRow("Install CleanTvHome v1.1", "Bundled offline — no internet needed", opts.installLauncher) {
             vm.updateOptions { o -> o.copy(installLauncher = it) }
+        }
+        OptionRow("Push brand config.json", "Applies glow, dock style & settings fallbacks", opts.pushConfigOverlay) {
+            vm.updateOptions { o -> o.copy(pushConfigOverlay = it) }
         }
         OptionRow("Disable bloatware", "${state.selectedBloatPackages.size} selected packages", opts.disableBloat) {
             vm.updateOptions { o -> o.copy(disableBloat = it) }

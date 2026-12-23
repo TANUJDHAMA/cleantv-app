@@ -39,5 +39,26 @@
     "com.android.providers.blockednumber",
     "com.android.cts.ctsshim",
     "com.android.cts.priv.ctsshim"
-  ]
+  ],
+  "launcherConfig": {
+    "background_color": "#000000",
+    "wallpaper": true,
+    "wallpaper_rotation_minutes": 15,
+    "wallpaper_order": "shuffle",
+    "wallpaper_captions": true,
+    "wallpaper_dim": 40,
+    "cinematic_home": true,
+    "cinematic_scrim": 55,
+    "cinematic_art": 15,
+    "ambient_glow": true,
+    "app_glow": true,
+    "show_stats": true,
+    "dock_opacity": 50,
+    "dock_glass": true,
+    "dock_even_padding": true,
+    "clock_wallpaper": true,
+    "clock_wallpaper_dim": 45,
+    "home_idle_clock_minutes": 5,
+    "back_opens_clock": true
+  }
 }

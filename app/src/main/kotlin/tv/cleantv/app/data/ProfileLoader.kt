@@ -28,6 +28,7 @@ object ProfileLoader {
         homeSwitchWarning = o.optString("homeSwitchWarning", ""),
         stockLaunchers = o.optJSONArray("stockLaunchers").toStringList(),
         disablePackages = o.optJSONArray("disablePackages").toStringList(),
+        launcherConfigJson = o.optJSONObject("launcherConfig")?.toString(2) ?: "",
     )
 
     private fun JSONArray?.toStringList(): List<String> {

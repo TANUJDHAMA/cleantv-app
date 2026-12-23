@@ -32,6 +32,8 @@ class AdbTvSession(
             .map { it.removePrefix("package:").trim() }
             .filter { it.isNotEmpty() }
             .toSet()
+        val tvInputDump = shell("dumpsys tv_input 2>/dev/null | grep -i 'inputId=' | head -n 20")
+        val inputCount = tvInputDump.lineSequence().count { it.contains("inputId=", ignoreCase = true) }
 
         return TvDeviceInfo(
             host = host,
@@ -45,6 +47,8 @@ class AdbTvSession(
             isUserDebug = buildType.equals("userdebug", ignoreCase = true) || buildType.equals("eng", ignoreCase = true),
             currentHomeComponent = home,
             installedPackages = pkgs,
+            detectedInputCount = inputCount,
+            hasStandardTvInput = inputCount > 0,
         )
     }
 
@@ -131,6 +135,15 @@ class AdbTvSession(
     fun enableAdGuardDns() {
         shell("settings put global private_dns_specifier dns.adguard-dns.com")
         shell("settings put global private_dns_mode hostname")
+    }
+
+    fun pushLauncherConfig(json: String) {
+        if (json.isBlank()) return
+        val dir = "/sdcard/Android/data/$LAUNCHER_PKG/files"
+        shell("mkdir -p $dir")
+        val bytes = json.toByteArray(Charsets.UTF_8)
+        connection.pushFile(bytes.inputStream(), bytes.size.toLong(), "$dir/config.json")
+        shell("printf '%s' 'cleantv-app-v1.2' > $dir/theme_revision")
     }
 
     fun switchDefaultHome(component: String = "$LAUNCHER_PKG/.MainActivity") {
