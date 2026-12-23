@@ -1,0 +1,18 @@
+{
+  "id": "oneplus_tv",
+  "name": "OnePlus TV (Android TV)",
+  "description": "Safe debloat for OnePlus Connect, OxygenPlay promos, and telemetry.",
+  "matchBrands": ["oneplus"],
+  "matchDevices": [],
+  "matchModels": ["oneplus"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.oneplus.tv.launcher",
+    "com.oneplus.tv.oxygenplay",
+    "com.oneplus.tv.statistics",
+    "com.oneplus.tv.feedback",
+    "com.google.android.feedback"
+  ]
+}

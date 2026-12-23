@@ -1,0 +1,19 @@
+{
+  "id": "amazon_fire_tv",
+  "name": "Amazon Fire TV (Clean-Up Only)",
+  "description": "Safe debloat for Fire OS telemetry & ads. Keeps Fire TV Home enabled so remote Home remains stable.",
+  "matchBrands": ["amazon"],
+  "matchDevices": [],
+  "matchModels": ["aft", "fire"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": false,
+  "homeSwitchWarning": "Fire OS protects its stock launcher. Clean-up only is recommended so Home stays reliable.",
+  "stockLaunchers": ["com.amazon.tv.launcher"],
+  "disablePackages": [
+    "com.amazon.device.metrics",
+    "com.amazon.device.crashmanager",
+    "com.amazon.advertisingidsettings",
+    "com.amazon.kso.blackbird",
+    "com.amazon.client.metrics"
+  ]
+}

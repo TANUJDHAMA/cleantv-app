@@ -1,0 +1,18 @@
+{
+  "id": "onn_google_tv",
+  "name": "onn. Google TV (Walmart)",
+  "description": "Lightweight debloat for onn. 4K / Pro Google TV boxes.",
+  "matchBrands": ["onn", "walmart"],
+  "matchDevices": [],
+  "matchModels": ["onn", "askey"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.apps.tv.launcherx", "com.google.android.tvlauncher"],
+  "disablePackages": [
+    "com.google.android.feedback",
+    "com.android.bips",
+    "com.android.printspooler",
+    "com.android.cts.ctsshim",
+    "com.android.cts.priv.ctsshim"
+  ]
+}

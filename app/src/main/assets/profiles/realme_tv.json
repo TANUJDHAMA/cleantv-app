@@ -1,0 +1,17 @@
+{
+  "id": "realme_tv",
+  "name": "Realme Smart TV",
+  "description": "Safe cleanup for Realme promo services and feedback apps.",
+  "matchBrands": ["realme"],
+  "matchDevices": [],
+  "matchModels": ["realme"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.realme.tv.analytics",
+    "com.realme.tv.feedback",
+    "com.google.android.feedback",
+    "com.android.bips"
+  ]
+}

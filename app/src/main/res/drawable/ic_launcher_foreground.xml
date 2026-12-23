@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer gold TV frame -->
+    <path
+        android:fillColor="#E8A84C"
+        android:pathData="M28,33 L80,33 Q86,33 86,39 L86,69 Q86,75 80,75 L28,75 Q22,75 22,69 L22,39 Q22,33 28,33 Z" />
+    <!-- Inner dark screen -->
+    <path
+        android:fillColor="#141922"
+        android:pathData="M30,38 L78,38 Q81,38 81,41 L81,67 Q81,70 78,70 L30,70 Q27,70 27,67 L27,41 Q27,38 30,38 Z" />
+    <!-- Clean sparkle / Apple TV style center pill -->
+    <path
+        android:fillColor="#E8A84C"
+        android:pathData="M45,51 L63,51 Q66,51 66,54 Q66,57 63,57 L45,57 Q42,57 42,54 Q42,51 45,51 Z" />
+    <!-- TV stand base -->
+    <path
+        android:fillColor="#E8A84C"
+        android:pathData="M42,78 L66,78 Q68,78 68,80 Q68,82 66,82 L42,82 Q40,82 40,80 Q40,78 42,78 Z" />
+</vector>

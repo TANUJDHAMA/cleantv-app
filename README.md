@@ -18,14 +18,26 @@ Multi-module Kotlin + Gradle project:
 
 ---
 
-## Built-In TV Profiles (`app/src/main/assets/profiles/`)
+## Built-In TV Profiles (12 Profiles — `app/src/main/assets/profiles/`)
 
 - **`foxsky_hi3751v350.json`** — Full profile for Foxsky / HiSilicon `hi352l` (`userdebug` root-capable)
 - **`tcl_android_tv.json`** — Safe bloat/telemetry cleanup for TCL Android TV / Google TV
 - **`xiaomi_mi_tv.json`** — Safe PatchWall / ad cleanup for Xiaomi & Redmi TVs
 - **`hisense_android_tv.json`** — Conservative cleanup for Hisense TVs
 - **`sony_bravia.json`** — Safe demo/promo cleanup for Sony Bravia TVs
+- **`oneplus_tv.json`** — OnePlus TV safe bloat & stats cleanup
+- **`realme_tv.json`** — Realme Smart TV safe promo cleanup
+- **`philips_android_tv.json`** — Philips TV demo & recommendation cleanup
+- **`onn_google_tv.json`** — onn. 4K / Pro Google TV boxes
+- **`kodak_thomson_tv.json`** — Kodak / Thomson / Blaupunkt (SPPL) TVs
+- **`amazon_fire_tv.json`** — Amazon Fire TV (clean-up only, keeps Fire TV Home safe)
 - **`generic_android_tv.json`** — Safe universal fallback for any other Android TV over ADB `5555`
+
+## Key Features (`v1.1`)
+- **Custom adaptive launcher icon** (`#0E1117` dark tile with gold `#E8A84C` TV glyph)
+- **Manual function switches + individual bloat package picker** (checkbox every single matched app before disabling)
+- **Root / `userdebug` detection & options** (enables hidden API policy toggle automatically when `userdebug` is detected)
+- **Android 11–14 Wireless Debugging pairing guide** built right into the Connect screen (supports custom `IP:PORT`)
 
 ---
 

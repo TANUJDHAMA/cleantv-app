@@ -31,6 +31,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -134,6 +135,24 @@ fun CleanTvAppScreen(vm: MainViewModel = viewModel()) {
             )
         }
     }
+
+    if (state.showBloatPicker) {
+        ModalBottomSheet(
+            onDismissRequest = { vm.toggleBloatPicker(false) },
+            containerColor = CleanTvColors.Surface,
+        ) {
+            BloatPickerSheet(state, vm)
+        }
+    }
+
+    if (state.showWirelessPairGuide) {
+        ModalBottomSheet(
+            onDismissRequest = { vm.toggleWirelessPairGuide(false) },
+            containerColor = CleanTvColors.Surface,
+        ) {
+            WirelessPairGuideSheet(onClose = { vm.toggleWirelessPairGuide(false) })
+        }
+    }
 }
 
 @Composable
@@ -174,6 +193,13 @@ private fun ConnectScreen(state: MainUiState, vm: MainViewModel) {
                     } else {
                         Text("Connect", fontWeight = FontWeight.SemiBold)
                     }
+                }
+                Spacer(Modifier.height(4.dp))
+                TextButton(
+                    onClick = { vm.toggleWirelessPairGuide(true) },
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                ) {
+                    Text("Android 11–14 Wireless Debugging TV? See pairing guide", color = CleanTvColors.Accent, fontSize = 12.sp)
                 }
             }
         }
@@ -265,7 +291,7 @@ private fun AnalyseScreen(state: MainUiState, vm: MainViewModel) {
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Profile: ${profile.name}",
+                    "Profile: ${profile.name}" + if (info.isUserDebug) " · Root/userdebug" else " · Standard ADB",
                     color = CleanTvColors.Accent,
                     fontWeight = FontWeight.Medium,
                     fontSize = 13.sp,
@@ -281,8 +307,16 @@ private fun AnalyseScreen(state: MainUiState, vm: MainViewModel) {
         OptionRow("Install CleanTvHome v1.1", "Bundled offline — no internet needed", opts.installLauncher) {
             vm.updateOptions { o -> o.copy(installLauncher = it) }
         }
-        OptionRow("Disable bloatware", "${profile.disablePackages.count { info.installedPackages.contains(it) }} matched packages", opts.disableBloat) {
+        OptionRow("Disable bloatware", "${state.selectedBloatPackages.size} selected packages", opts.disableBloat) {
             vm.updateOptions { o -> o.copy(disableBloat = it) }
+        }
+        if (opts.disableBloat) {
+            TextButton(
+                onClick = { vm.toggleBloatPicker(true) },
+                modifier = Modifier.padding(start = 4.dp),
+            ) {
+                Text("Customize individual bloat packages (${state.selectedBloatPackages.size})", color = CleanTvColors.Accent, fontSize = 12.sp)
+            }
         }
         OptionRow("Speed & low-RAM tunings", "Snappier transitions (0.4x / 0.5x)", opts.speedTunings) {
             vm.updateOptions { o -> o.copy(speedTunings = it) }
@@ -290,8 +324,19 @@ private fun AnalyseScreen(state: MainUiState, vm: MainViewModel) {
         OptionRow("AdGuard Private DNS", "Blocks ads & trackers system-wide", opts.adGuardDns) {
             vm.updateOptions { o -> o.copy(adGuardDns = it) }
         }
-        OptionRow("Switch default Home", "Protected by 150 s auto-restore watchdog", opts.switchDefaultHome) {
+        OptionRow(
+            "Switch default Home",
+            if (profile.allowHomeSwitch) "Protected by 150 s auto-restore watchdog" else profile.homeSwitchWarning.ifBlank { "Not recommended on this TV" },
+            opts.switchDefaultHome,
+        ) {
             vm.updateOptions { o -> o.copy(switchDefaultHome = it) }
+        }
+        if (info.isUserDebug) {
+            Spacer(Modifier.height(6.dp))
+            Text("Root / userdebug options", fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = CleanTvColors.Accent)
+            OptionRow("Enable hidden API policy", "Lets system tools & tweaks work cleanly on Android 9+", opts.rootEnableHiddenApi) {
+                vm.updateOptions { o -> o.copy(rootEnableHiddenApi = it) }
+            }
         }
 
         Spacer(Modifier.height(20.dp))
@@ -422,5 +467,95 @@ private fun RestorePointsSheet(points: List<RestorePoint>, onRestore: (RestorePo
             }
         }
         Spacer(Modifier.height(20.dp))
+    }
+}
+
+@Composable
+private fun BloatPickerSheet(state: MainUiState, vm: MainViewModel) {
+    val info = state.deviceInfo ?: return
+    val profile = state.matchedProfile ?: return
+    val present = profile.disablePackages.filter { info.installedPackages.contains(it) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(20.dp)
+            .verticalScroll(rememberScrollState()),
+    ) {
+        Text("Select Bloat Packages", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        Spacer(Modifier.height(4.dp))
+        Text("Only checked packages will be disabled (never uninstalled — fully reversible).", color = CleanTvColors.TextSecondary, fontSize = 12.sp)
+        Spacer(Modifier.height(12.dp))
+        if (present.isEmpty()) {
+            Text("No matching bloat packages found on this TV.", color = CleanTvColors.TextSecondary, fontSize = 13.sp)
+        } else {
+            present.forEach { pkg ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { vm.toggleBloatPackage(pkg) }
+                        .padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(
+                        checked = state.selectedBloatPackages.contains(pkg),
+                        onCheckedChange = { vm.toggleBloatPackage(pkg) },
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(pkg, fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = CleanTvColors.TextPrimary)
+                }
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        Button(
+            onClick = { vm.toggleBloatPicker(false) },
+            colors = ButtonDefaults.buttonColors(containerColor = CleanTvColors.Accent),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text("Done (${state.selectedBloatPackages.size} selected)", fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun WirelessPairGuideSheet(onClose: () -> Unit) {
+    Column(modifier = Modifier.fillMaxWidth().padding(20.dp)) {
+        Text("Android 11–14 Wireless Debugging", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        Spacer(Modifier.height(6.dp))
+        Text(
+            "Some newer Google TVs only open a pairing port until paired once. Run these 3 commands once from any computer:",
+            color = CleanTvColors.TextSecondary,
+            fontSize = 13.sp,
+        )
+        Spacer(Modifier.height(12.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(CleanTvColors.SurfaceElevated, RoundedCornerShape(12.dp))
+                .padding(14.dp),
+        ) {
+            Text(
+                "adb pair <TV_IP>:<PAIR_PORT> <6_DIGIT_CODE>\nadb connect <TV_IP>:<CONNECT_PORT>\nadb tcpip 5555",
+                fontFamily = FontFamily.Monospace,
+                fontSize = 12.sp,
+                color = CleanTvColors.Accent,
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+        Text(
+            "After that, come back here and connect to <TV_IP>:5555 (or any IP:PORT directly).",
+            color = CleanTvColors.TextSecondary,
+            fontSize = 12.sp,
+        )
+        Spacer(Modifier.height(16.dp))
+        Button(
+            onClick = onClose,
+            colors = ButtonDefaults.buttonColors(containerColor = CleanTvColors.Accent),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text("Got it", fontWeight = FontWeight.Bold)
+        }
+        Spacer(Modifier.height(16.dp))
     }
 }

@@ -1,0 +1,19 @@
+{
+  "id": "kodak_thomson_tv",
+  "name": "Kodak / Thomson / Blaupunkt TV",
+  "description": "Conservative bloat & telemetry cleanup for SPPL / Super Plastronics Android TVs.",
+  "matchBrands": ["kodak", "thomson", "blaupunkt", "sppl"],
+  "matchDevices": [],
+  "matchModels": ["kodak", "thomson", "blaupunkt"],
+  "supportsRootPrivApp": false,
+  "allowHomeSwitch": true,
+  "stockLaunchers": ["com.google.android.tvlauncher", "com.google.android.apps.tv.launcherx"],
+  "disablePackages": [
+    "com.google.android.feedback",
+    "com.android.bips",
+    "com.android.printspooler",
+    "com.android.wallpaperbackup",
+    "com.android.cts.ctsshim",
+    "com.android.cts.priv.ctsshim"
+  ]
+}

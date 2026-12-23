@@ -33,6 +33,7 @@ data class SetupOptions(
     val speedTunings: Boolean = true,
     val adGuardDns: Boolean = true,
     val switchDefaultHome: Boolean = true,
+    val rootEnableHiddenApi: Boolean = false,
 )
 
 data class MainUiState(
@@ -47,6 +48,9 @@ data class MainUiState(
     val matchedProfile: TvProfile? = null,
     val allProfiles: List<TvProfile> = emptyList(),
     val options: SetupOptions = SetupOptions(),
+    val selectedBloatPackages: Set<String> = emptySet(),
+    val showBloatPicker: Boolean = false,
+    val showWirelessPairGuide: Boolean = false,
     val progress: Float = 0f,
     val logs: List<String> = emptyList(),
     val restorePoints: List<RestorePoint> = emptyList(),
@@ -105,6 +109,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _state.update { it.copy(showRestoreSheet = show, restorePoints = storage.loadRestorePoints()) }
     }
 
+    fun toggleBloatPicker(show: Boolean) {
+        _state.update { it.copy(showBloatPicker = show) }
+    }
+
+    fun toggleWirelessPairGuide(show: Boolean) {
+        _state.update { it.copy(showWirelessPairGuide = show) }
+    }
+
+    fun toggleBloatPackage(pkg: String) {
+        _state.update { cur ->
+            val next = if (cur.selectedBloatPackages.contains(pkg)) {
+                cur.selectedBloatPackages - pkg
+            } else {
+                cur.selectedBloatPackages + pkg
+            }
+            cur.copy(selectedBloatPackages = next)
+        }
+    }
+
     fun connect(rawHost: String) {
         val cleaned = rawHost.trim()
         if (cleaned.isEmpty()) {
@@ -132,6 +155,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 activeSession = session
                 val info = session.fingerprint()
                 val matched = ProfileMatcher.match(info, profiles)
+                val presentBloat = matched.disablePackages.filter { info.installedPackages.contains(it) }.toSet()
                 _state.update {
                     it.copy(
                         connecting = false,
@@ -139,7 +163,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         step = AppStep.ANALYSE,
                         deviceInfo = info,
                         matchedProfile = matched,
-                        options = it.options.copy(switchDefaultHome = matched.allowHomeSwitch),
+                        selectedBloatPackages = presentBloat,
+                        options = it.options.copy(
+                            switchDefaultHome = matched.allowHomeSwitch,
+                            rootEnableHiddenApi = info.isUserDebug,
+                        ),
                     )
                 }
             } catch (t: Throwable) {
@@ -174,7 +202,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
             _state.update { it.copy(step = AppStep.APPLYING, logs = emptyList(), progress = 0.05f, error = null) }
             try {
-                val targetDisable = if (opts.disableBloat) profile.disablePackages else emptyList()
+                val targetDisable = if (opts.disableBloat) _state.value.selectedBloatPackages.toList() else emptyList()
                 log("Saving restore point for ${info.displayName}...", 0.1f)
                 val rp = session.captureRestorePoint(info, targetDisable)
                 storage.saveRestorePoint(rp)
@@ -222,6 +250,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 if (opts.adGuardDns) {
                     log("Enabling AdGuard Private DNS...", 0.90f)
                     session.enableAdGuardDns()
+                }
+
+                if (opts.rootEnableHiddenApi && info.isUserDebug) {
+                    log("Applying root-mode hidden API policy...", 0.92f)
+                    session.shell("settings put global hidden_api_policy_p_apps 1")
+                    session.shell("settings put global hidden_api_policy_pre_p_apps 1")
                 }
 
                 if (opts.switchDefaultHome && profile.allowHomeSwitch) {
