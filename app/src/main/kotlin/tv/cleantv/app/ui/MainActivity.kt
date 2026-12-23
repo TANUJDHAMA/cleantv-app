@@ -54,7 +54,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
+import tv.cleantv.app.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -299,30 +301,48 @@ private fun AuthorFooterCard() {
                 fontSize = 12.sp,
                 color = CleanTvColors.TextPrimary,
             )
-            Spacer(Modifier.height(4.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    "TV Repo",
-                    fontSize = 11.sp,
-                    color = CleanTvColors.Accent,
-                    modifier = Modifier.clickable { openUrl("https://github.com/TANUJDHAMA/foxsky-appletv-tv") },
+            Spacer(Modifier.height(8.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                BrandLinkPill(
+                    iconRes = R.drawable.ic_github,
+                    label = "TV Repo",
+                    onClick = { openUrl("https://github.com/TANUJDHAMA/foxsky-appletv-tv") },
                 )
-                Text("·", fontSize = 11.sp, color = CleanTvColors.TextSecondary)
-                Text(
-                    "App Repo",
-                    fontSize = 11.sp,
-                    color = CleanTvColors.Accent,
-                    modifier = Modifier.clickable { openUrl("https://github.com/TANUJDHAMA/cleantv-app") },
+                BrandLinkPill(
+                    iconRes = R.drawable.ic_github,
+                    label = "App Repo",
+                    onClick = { openUrl("https://github.com/TANUJDHAMA/cleantv-app") },
                 )
-                Text("·", fontSize = 11.sp, color = CleanTvColors.TextSecondary)
-                Text(
-                    "Telegram @hr_dhama",
-                    fontSize = 11.sp,
-                    color = CleanTvColors.Accent,
-                    modifier = Modifier.clickable { openUrl("https://t.me/hr_dhama") },
+                BrandLinkPill(
+                    iconRes = R.drawable.ic_telegram,
+                    label = "@hr_dhama",
+                    onClick = { openUrl("https://t.me/hr_dhama") },
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun BrandLinkPill(iconRes: Int, label: String, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .background(CleanTvColors.SurfaceElevated, RoundedCornerShape(20.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painter = painterResource(id = iconRes),
+            contentDescription = label,
+            tint = CleanTvColors.Accent,
+            modifier = Modifier.size(16.dp),
+        )
+        Spacer(Modifier.width(5.dp))
+        Text(label, fontSize = 11.sp, color = CleanTvColors.TextPrimary, fontWeight = FontWeight.Medium)
     }
 }
 
