@@ -1,5 +1,7 @@
 package tv.cleantv.app.ui
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -51,6 +53,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -238,7 +241,10 @@ private fun ConnectScreen(state: MainUiState, vm: MainViewModel) {
         }
         Spacer(Modifier.height(10.dp))
 
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
             items(state.discoveredTvs, key = { it.host }) { tv ->
                 Card(
                     colors = CardDefaults.cardColors(containerColor = CleanTvColors.Surface),
@@ -260,6 +266,61 @@ private fun ConnectScreen(state: MainUiState, vm: MainViewModel) {
                         Text("Tap", color = CleanTvColors.Accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        AuthorFooterCard()
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
+@Composable
+private fun AuthorFooterCard() {
+    val context = LocalContext.current
+    fun openUrl(url: String) {
+        runCatching {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        }
+    }
+    Card(
+        colors = CardDefaults.cardColors(containerColor = CleanTvColors.Surface),
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                "Built by TANUJ DHAMA",
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 12.sp,
+                color = CleanTvColors.TextPrimary,
+            )
+            Spacer(Modifier.height(4.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    "TV Repo",
+                    fontSize = 11.sp,
+                    color = CleanTvColors.Accent,
+                    modifier = Modifier.clickable { openUrl("https://github.com/TANUJDHAMA/foxsky-appletv-tv") },
+                )
+                Text("·", fontSize = 11.sp, color = CleanTvColors.TextSecondary)
+                Text(
+                    "App Repo",
+                    fontSize = 11.sp,
+                    color = CleanTvColors.Accent,
+                    modifier = Modifier.clickable { openUrl("https://github.com/TANUJDHAMA/cleantv-app") },
+                )
+                Text("·", fontSize = 11.sp, color = CleanTvColors.TextSecondary)
+                Text(
+                    "Telegram @hr_dhama",
+                    fontSize = 11.sp,
+                    color = CleanTvColors.Accent,
+                    modifier = Modifier.clickable { openUrl("https://t.me/hr_dhama") },
+                )
             }
         }
     }
